@@ -1,40 +1,53 @@
+package br.edu.unicesumar;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Turma {
-    private Aluno[] alunos;
-    private int proximaPosicaoLivre;
+    private List<Aluno> alunos;
 
-    public Turma(int capacidadeMaxima) {
-        this.alunos = new Aluno[capacidadeMaxima];
-        this.proximaPosicaoLivre = 0;
+    public Turma() {
+        this.alunos = new ArrayList<>();
     }
 
-    // Exercício 1: Matricular aluno com verificação de limite
+    // Exercício 7: Sem contador manual e sem limite fixo pré-definido
     public void matricularAluno(Aluno aluno) {
-        if (aluno == null) {
-            System.out.println("Aluno inválido (nulo).");
-            return;
-        }
-        if (proximaPosicaoLivre < alunos.length) {
-            alunos[proximaPosicaoLivre] = aluno;
-            proximaPosicaoLivre++;
-            System.out.println("Aluno matriculado: " + aluno.getNome());
-        } else {
-            System.out.println("Turma cheia! Não foi possível matricular " + aluno.getNome());
+        if (aluno != null) {
+            alunos.add(aluno);
         }
     }
 
-    // Exercício 1: Listar alunos apenas até proximaPosicaoLivre
+    // Exercício 7: Listagem com for-each
     public void listarAlunos() {
         System.out.println("=== Lista de Alunos ===");
-        for (int i = 0; i < proximaPosicaoLivre; i++) {
-            System.out.println(alunos[i]);
+        for (Aluno aluno : alunos) {
+            System.out.println(aluno);
         }
     }
 
-    // Exercício 2: Buscar aluno por RA nas posições preenchidas
+    // Exercício 8: Quantidade de alunos
+    public int getNumeroDeAlunos() {
+        return alunos.size();
+    }
+
+    // Exercício 8: Buscar aluno por índice com segurança
+    public Aluno getAlunoNaPosicao(int indice) {
+        if (indice >= 0 && indice < alunos.size()) {
+            return alunos.get(indice);
+        }
+        return null;
+    }
+
+    // Exercício 8: Remover objeto Aluno diretamente
+    public void removerAluno(Aluno aluno) {
+        alunos.remove(aluno);
+    }
+
+    // Exercício 9: Busca por RA com ArrayList
     public Aluno buscarAlunoPorRa(int ra) {
-        for (int i = 0; i < proximaPosicaoLivre; i++) {
-            if (alunos[i].getRa() == ra) {
-                return alunos[i];
+        for (Aluno aluno : alunos) {
+            if (aluno.getRa() == ra) {
+                return aluno;
             }
         }
         return null;
