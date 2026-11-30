@@ -1,69 +1,42 @@
-package br.edu.unicesumar;
-
 public class Turma {
     private Aluno[] alunos;
     private int proximaPosicaoLivre;
 
-    public Turma() {
-        this.alunos = new Aluno[20];
+    public Turma(int capacidadeMaxima) {
+        this.alunos = new Aluno[capacidadeMaxima];
         this.proximaPosicaoLivre = 0;
     }
 
-    public void matricularAluno(Aluno aluno){
-        // verificar se a espaço na turma
-        if (this.proximaPosicaoLivre < this.alunos.length){
-
-            // colocar o aluno nesse espaço
-            this.alunos[this.proximaPosicaoLivre] = aluno;
-
-            // prepara para a proxima posição livre
-            this.proximaPosicaoLivre++;
-
-            System.out.println("Aluno matriculado com sucesso!");
+    // Exercício 1: Matricular aluno com verificação de limite
+    public void matricularAluno(Aluno aluno) {
+        if (aluno == null) {
+            System.out.println("Aluno inválido (nulo).");
+            return;
+        }
+        if (proximaPosicaoLivre < alunos.length) {
+            alunos[proximaPosicaoLivre] = aluno;
+            proximaPosicaoLivre++;
+            System.out.println("Aluno matriculado: " + aluno.getNome());
         } else {
-            System.out.println("ERRO: turma cheia!");
+            System.out.println("Turma cheia! Não foi possível matricular " + aluno.getNome());
         }
     }
 
-    public void listarAlunos(){
-        System.out.println("--- Alunos da Turma ---");
-
-        // o loop do for vai até a proxima posição livre disponivel
-        for( int i =0; i < this.proximaPosicaoLivre; i++){
-            System.out.println("-" + this.alunos[i].getNome());
+    // Exercício 1: Listar alunos apenas até proximaPosicaoLivre
+    public void listarAlunos() {
+        System.out.println("=== Lista de Alunos ===");
+        for (int i = 0; i < proximaPosicaoLivre; i++) {
+            System.out.println(alunos[i]);
         }
     }
 
-    public Aluno buscarAlunoPorRa(int ra){
-        // Percorre SOMENTE as posições preenchidas (até proximaPosicaoLivre)
-        for ( int i = 0; i < this.alunos.length; i++){
-            if(this.alunos[i].getRa() == ra){
-                return this.alunos[i];  /* achou! retorna o objeto */
+    // Exercício 2: Buscar aluno por RA nas posições preenchidas
+    public Aluno buscarAlunoPorRa(int ra) {
+        for (int i = 0; i < proximaPosicaoLivre; i++) {
+            if (alunos[i].getRa() == ra) {
+                return alunos[i];
             }
         }
         return null;
-    }
-
-    public Aluno[] getAlunos() {
-
-        return alunos;
-    }
-
-    public void setAlunos(Aluno[] alunos) {
-
-        this.alunos = alunos;
-
-    }
-
-    public int getProximaPosicaoLivre() {
-
-        return proximaPosicaoLivre;
-
-    }
-
-    public void setProximaPosicaoLivre(int proximaPosicaoLivre) {
-
-        this.proximaPosicaoLivre = proximaPosicaoLivre;
-
     }
 }
